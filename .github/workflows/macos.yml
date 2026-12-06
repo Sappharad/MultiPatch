@@ -1,0 +1,13 @@
+name: macOS build and patch tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - run: brew list --versions xz || brew install xz
+      - run: scripts/build-and-test.sh

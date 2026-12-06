@@ -25,5 +25,18 @@ MultiPatch is built using open source code taken from various sources. The code 
 **Ninja2 uses LibRUP by Paul Kratt, translated from code by Derrick Sobodash**  
 \- Released under the GPLv2.  
 
-## More Information
-The ReadMe.rtf file included with the application (which is checked into this repository) contains more information such as version history and usage instructions.
+## Build and test
+
+This personal fork targets macOS 12 or later. Install Xcode, select it with
+`xcode-select`, and install the XZ headers with `brew install xz`. Both
+executables link against the macOS SDK's liblzma.
+
+```sh
+git submodule update --init --recursive
+scripts/build-and-test.sh
+```
+
+The script builds the unsigned Release app and CLI in `build/Build/Products/Release`
+and runs the patch tests. For a custom XZ installation, set `XZ_INCLUDE_DIR` to
+the directory containing `lzma.h`. When building in Xcode, set the same
+user-defined build setting on the project. CI exercises both builds on macOS 15.
